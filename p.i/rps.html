@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            background: white;
+        }
+        
+        .game {
+            max-width: 500px;
+            margin: auto;
+        }
+        
+        h1 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .score {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 30px 0;
+        }
+        
+        .score-box {
+            text-align: center;
+        }
+        
+        .score-number {
+            font-size: 32px;
+            font-weight: bold;
+        }
+        
+        .choices {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .choice {
+            width: 80px;
+            height: 80px;
+            border: 2px solid #333;
+            background: white;
+            font-size: 36px;
+            cursor: pointer;
+            border-radius: 8px;
+        }
+        
+        .choice:hover {
+            background: #f0f0f0;
+        }
+        
+        .result {
+            margin: 30px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            min-height: 60px;
+        }
+        
+        .vs {
+            margin: 20px 0;
+            font-size: 20px;
+        }
+        
+        .reset {
+            margin-top: 20px;
+            padding: 10px 25px;
+            background: #333;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .reset:hover {
+            background: #555;
+        }
+        
+        footer {
+            margin-top: 30px;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="game">
+        <h1>Rock Paper Scissors</h1>
+        
+        <div class="score">
+            <div class="score-box">
+                <div>Player</div>
+                <div class="score-number" id="playerScore">0</div>
+            </div>
+            <div class="score-box">
+                <div>Computer</div>
+                <div class="score-number" id="computerScore">0</div>
+            </div>
+        </div>
+        
+        <div class="choices">
+            <button class="choice" onclick="play('rock')">✊</button>
+            <button class="choice" onclick="play('paper')">✋</button>
+            <button class="choice" onclick="play('scissors')">✌️</button>
+        </div>
+        
+        <div class="vs">VS</div>
+        
+        <div class="result" id="result">
+            Choose rock, paper, or scissors
+        </div>
+        
+        <button class="reset" onclick="resetGame()">Reset Game</button>
+        
+        <footer>
+            By Bochra
+        </footer>
+    </div>
+
+    <script>
+        let playerScore = 0;
+        let computerScore = 0;
+        
+        function play(playerChoice) {
+            const choices = ['rock', 'paper', 'scissors'];
+            const computerChoice = choices[Math.floor(Math.random() * 3)];
+            
+            let result = '';
+            
+            if (playerChoice === computerChoice) {
+                result = "Draw!";
+            } else if (
+                (playerChoice === 'rock' && computerChoice === 'scissors') ||
+                (playerChoice === 'paper' && computerChoice === 'rock') ||
+                (playerChoice === 'scissors' && computerChoice === 'paper')
+            ) {
+                result = "You win!";
+                playerScore++;
+            } else {
+                result = "Computer wins!";
+                computerScore++;
+            }
+            
+            document.getElementById('result').innerHTML = `
+                ${result}<br>
+                You: ${playerChoice} | Computer: ${computerChoice}
+            `;
+            
+            document.getElementById('playerScore').textContent = playerScore;
+            document.getElementById('computerScore').textContent = computerScore;
+        }
+        
+        function resetGame() {
+            playerScore = 0;
+            computerScore = 0;
+            document.getElementById('playerScore').textContent = '0';
+            document.getElementById('computerScore').textContent = '0';
+            document.getElementById('result').textContent = 'Choose rock, paper, or scissors';
+        }
+    </script>
+</body>
+</html>
